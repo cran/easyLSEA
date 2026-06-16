@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="easyLSEA authors" />
+
+<meta name="date" content="2026-06-08" />
+
+<title>Introduction to easyLSEA</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Introduction to easyLSEA</h1>
+<h4 class="author">easyLSEA authors</h4>
+<h4 class="date">2026-06-08</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#overview" id="toc-overview">Overview</a></li>
+<li><a href="#installation" id="toc-installation">Installation</a></li>
+<li><a href="#input-data" id="toc-input-data">Input data</a></li>
+<li><a href="#quick-start" id="toc-quick-start">Quick start</a></li>
+<li><a href="#understanding-the-output" id="toc-understanding-the-output">Understanding the output</a>
+<ul>
+<li><a href="#resultmeta" id="toc-resultmeta"><code>result$meta</code></a></li>
+<li><a href="#resultlsea" id="toc-resultlsea"><code>result$lsea</code></a></li>
+<li><a href="#resultchains" id="toc-resultchains"><code>result$chains</code></a></li>
+<li><a href="#resultplots" id="toc-resultplots"><code>result$plots</code></a></li>
+<li><a href="#resultinput" id="toc-resultinput"><code>result$input</code></a></li>
+</ul></li>
+<li><a href="#viewing-plots" id="toc-viewing-plots">Viewing
+plots</a></li>
+<li><a href="#exporting-results" id="toc-exporting-results">Exporting
+results</a></li>
+<li><a href="#advanced-usage" id="toc-advanced-usage">Advanced usage</a>
+<ul>
+<li><a href="#running-engines-separately" id="toc-running-engines-separately">Running engines separately</a></li>
+<li><a href="#changing-the-fgsea-rank-metric" id="toc-changing-the-fgsea-rank-metric">Changing the fgsea rank
+metric</a></li>
+<li><a href="#adjusting-significance-thresholds" id="toc-adjusting-significance-thresholds">Adjusting significance
+thresholds</a></li>
+<li><a href="#filtering-by-annotation-confidence-rank" id="toc-filtering-by-annotation-confidence-rank">Filtering by annotation
+confidence rank</a></li>
+</ul></li>
+<li><a href="#interpreting-results" id="toc-interpreting-results">Interpreting results</a>
+<ul>
+<li><a href="#ks-vs-fgsea-which-to-trust" id="toc-ks-vs-fgsea-which-to-trust">KS vs fgsea — which to
+trust?</a></li>
+<li><a href="#the-directionalscore" id="toc-the-directionalscore">The
+DirectionalScore</a></li>
+<li><a href="#the-pi-value-rank-metric" id="toc-the-pi-value-rank-metric">The pi-value rank metric</a></li>
+</ul></li>
+<li><a href="#session-info" id="toc-session-info">Session info</a></li>
+</ul>
+</div>
+
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p><strong>easyLSEA</strong> provides a complete pipeline for Lipid Set
+Enrichment Analysis (LSEA) in R. Starting from a table of differential
+lipid abundances, it annotates lipids into biological groups, tests
+whether those groups are systematically shifted between conditions, and
+produces publication-ready bubble plots, distribution plots, and fatty
+acid chain visualizations.</p>
+<p>The package runs two complementary enrichment engines:</p>
+<ul>
+<li><strong>Kolmogorov–Smirnov (KS)</strong> — tests whether the entire
+logFC distribution of a lipid set differs from the background. Sensitive
+to distributed moderate effects across many set members.</li>
+<li><strong>fgsea</strong> — tests whether set members cluster at the
+extreme ends of the ranked list. Sensitive to a small number of strongly
+regulated lipids.</li>
+</ul>
+<p>Running both engines and comparing their results (convergence
+analysis) gives a more complete picture of lipid remodeling than either
+method alone.</p>
+<hr />
+</div>
+<div id="installation" class="section level2">
+<h2>Installation</h2>
+<p>Install the stable version from CRAN:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;easyLSEA&quot;</span>)</span></code></pre></div>
+<p>Or the development version from GitHub:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># install.packages(&quot;remotes&quot;)</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;DavidGO464/easyLSEA&quot;</span>)</span></code></pre></div>
+<p>To enable the fgsea engine, install the optional Bioconductor
+dependency:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;fgsea&quot;</span>)</span></code></pre></div>
+<hr />
+</div>
+<div id="input-data" class="section level2">
+<h2>Input data</h2>
+<p><code>easyLSEA</code> expects a <code>data.frame</code> with at
+least:</p>
+<table>
+<colgroup>
+<col width="38%" />
+<col width="61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LipidName</code></td>
+<td>Lipid identifier in standard shorthand notation
+(e.g. <code>PC 36:4</code>, <code>TG 54:3</code>)</td>
+</tr>
+<tr class="even">
+<td><code>logFC</code></td>
+<td>log2 fold-change (case vs reference)</td>
+</tr>
+<tr class="odd">
+<td><code>P.Value</code></td>
+<td>Raw (unadjusted) p-value — used for the fgsea pi-value rank
+metric</td>
+</tr>
+</tbody>
+</table>
+<p>Additional columns are used when present:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>adj.P.Val</code></td>
+<td>Counting significantly changed lipids</td>
+</tr>
+<tr class="even">
+<td><code>Confidence_rank</code></td>
+<td>Annotation confidence filtering</td>
+</tr>
+<tr class="odd">
+<td><code>Shorthand</code></td>
+<td>Alternative lipid name fallback</td>
+</tr>
+</tbody>
+</table>
+<p>Column names are configurable via <code>lipid_col</code>,
+<code>fc_col</code>, and <code>pval_col</code> arguments — only the
+defaults are shown above.</p>
+<hr />
+</div>
+<div id="quick-start" class="section level2">
+<h2>Quick start</h2>
+<p>The entire pipeline runs in a single call to
+<code>easyLSEA()</code>:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">library</span>(easyLSEA)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">easyLSEA</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">data      =</span> my_lipid_data,</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">lipid_col =</span> <span class="st">&quot;LipidName&quot;</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  <span class="at">fc_col    =</span> <span class="st">&quot;logFC&quot;</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="at">pval_col  =</span> <span class="st">&quot;P.Value&quot;</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>  <span class="at">case_lbl  =</span> <span class="st">&quot;NASH&quot;</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>  <span class="at">ref_lbl   =</span> <span class="st">&quot;Control&quot;</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>  <span class="at">engine    =</span> <span class="st">&quot;both&quot;</span>,   <span class="co"># run KS and fgsea</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>  <span class="at">min_rank  =</span> <span class="st">&quot;E&quot;</span>       <span class="co"># include all confidence ranks except P and NA (default)</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>)</span></code></pre></div>
+<p>This returns an <code>easyLSEA_result</code> object with five slots
+described in the next section.</p>
+<hr />
+</div>
+<div id="understanding-the-output" class="section level2">
+<h2>Understanding the output</h2>
+<div id="resultmeta" class="section level3">
+<h3><code>result$meta</code></h3>
+<p>A named list with run metadata: date, comparison labels, engine used,
+number of lipids, and the original function call.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>result<span class="sc">$</span>meta<span class="sc">$</span>date</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>result<span class="sc">$</span>meta<span class="sc">$</span>case_lbl</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>result<span class="sc">$</span>meta<span class="sc">$</span>n_lipids</span></code></pre></div>
+</div>
+<div id="resultlsea" class="section level3">
+<h3><code>result$lsea</code></h3>
+<p>Contains the enrichment statistics. The key sub-elements are:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># KS results — one row per lipid set per grouping level</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">head</span>(result<span class="sc">$</span>lsea<span class="sc">$</span>ks)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co"># fgsea results</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="fu">head</span>(result<span class="sc">$</span>lsea<span class="sc">$</span>fgsea)</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co"># Combined table with Convergence column</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="fu">head</span>(result<span class="sc">$</span>lsea<span class="sc">$</span>combined)</span></code></pre></div>
+<p><strong>Key columns in the KS results:</strong></p>
+<table>
+<colgroup>
+<col width="38%" />
+<col width="61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Group</code></td>
+<td>Lipid set name (e.g. <code>PC</code>,
+<code>Glycerolipids</code>)</td>
+</tr>
+<tr class="even">
+<td><code>Level</code></td>
+<td>Grouping level (<code>LipidClass</code>,
+<code>LipidCategory_LMAPS</code>,
+<code>LipidCategory_functional</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>N_group</code></td>
+<td>Number of lipids in the set</td>
+</tr>
+<tr class="even">
+<td><code>DirectionalScore</code></td>
+<td>Standardized mean difference (Cohen’s <em>d</em> analog). Positive =
+up in case.</td>
+</tr>
+<tr class="odd">
+<td><code>KS_pval</code></td>
+<td>Two-sided KS p-value</td>
+</tr>
+<tr class="even">
+<td><code>FDR_LSEA</code></td>
+<td>BH-adjusted FDR</td>
+</tr>
+<tr class="odd">
+<td><code>DS_perm_pval</code></td>
+<td>Permutation p-value for the DirectionalScore</td>
+</tr>
+<tr class="even">
+<td><code>ContributingLipids_KS</code></td>
+<td>Lipids on the enriched side of the CDF divergence point</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key columns in the fgsea results:</strong></p>
+<table>
+<colgroup>
+<col width="38%" />
+<col width="61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>NES</code></td>
+<td>Normalized Enrichment Score. Positive = enriched toward top of
+ranked list (up in case).</td>
+</tr>
+<tr class="even">
+<td><code>FDR_fgsea</code></td>
+<td>BH-adjusted FDR from fgsea</td>
+</tr>
+<tr class="odd">
+<td><code>N_leading</code></td>
+<td>Leading edge size</td>
+</tr>
+<tr class="even">
+<td><code>LeadingEdge</code></td>
+<td>Lipids in the leading edge</td>
+</tr>
+<tr class="odd">
+<td><code>rank_metric</code></td>
+<td>Rank metric used (<code>pi_value</code>, <code>logFC</code>, or
+<code>t_stat</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The <code>Convergence</code> column</strong> in the combined
+table classifies each set as:</p>
+<table>
+<colgroup>
+<col width="43%" />
+<col width="56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>KS+fgsea [strongest]</code></td>
+<td>Significant by both engines — highest confidence</td>
+</tr>
+<tr class="even">
+<td><code>KS only [distributed effect]</code></td>
+<td>Moderate shift across many lipids</td>
+</tr>
+<tr class="odd">
+<td><code>fgsea only [extreme-driven]</code></td>
+<td>A few strongly regulated lipids drive the signal</td>
+</tr>
+<tr class="even">
+<td><code>Neither</code></td>
+<td>Not significant by either engine</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="resultchains" class="section level3">
+<h3><code>result$chains</code></h3>
+<p>Fatty acid chain analysis results, available when
+<code>run_chains = TRUE</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Long format — one row per acyl chain per lipid</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">head</span>(result<span class="sc">$</span>chains<span class="sc">$</span>parsed)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co"># Parsing status — one row per lipid</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="fu">head</span>(result<span class="sc">$</span>chains<span class="sc">$</span>summary)</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co"># Wide format — one row per lipid with sn positions and totals</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="fu">head</span>(result<span class="sc">$</span>chains<span class="sc">$</span>wide)</span></code></pre></div>
+<p>The <code>wide</code> table is the most convenient for reporting.
+Each row is one lipid, with columns <code>sn1</code>, <code>sn2</code>,
+<code>sn3</code>, <code>sn4</code> containing the individual acyl chain
+positions (e.g. <code>&quot;18:1&quot;</code>), and <code>total_carbons</code> /
+<code>total_unsat</code> with the summed totals. The
+<code>chain_type</code> column clarifies how to interpret the sn
+columns:</p>
+<table>
+<thead>
+<tr class="header">
+<th><code>chain_type</code></th>
+<th><code>sn1</code></th>
+<th><code>sn2</code></th>
+<th><code>sn3</code></th>
+<th><code>sn4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sn2</code> (PC, PE, PS…)</td>
+<td>sn-1 chain</td>
+<td>sn-2 chain</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+<tr class="even">
+<td><code>nacyl</code> (Cer, SM…)</td>
+<td>sphingoid base</td>
+<td>N-acyl chain</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+<tr class="odd">
+<td><code>long_format</code> (TG)</td>
+<td>chain 1</td>
+<td>chain 2</td>
+<td>chain 3</td>
+<td>NA</td>
+</tr>
+<tr class="even">
+<td><code>long_format</code> (CL)</td>
+<td>chain 1</td>
+<td>chain 2</td>
+<td>chain 3</td>
+<td>chain 4</td>
+</tr>
+<tr class="odd">
+<td><code>single</code> (CAR, LPC)</td>
+<td>the chain</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="resultplots" class="section level3">
+<h3><code>result$plots</code></h3>
+<p>A named list of <code>ggplot2</code> objects, available when
+<code>plots = TRUE</code>:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># List all available plots</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">names</span>(result<span class="sc">$</span>plots<span class="sc">$</span>lsea)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="fu">names</span>(result<span class="sc">$</span>plots<span class="sc">$</span>chains)</span></code></pre></div>
+<p>Plot naming convention for LSEA bubble plots:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name pattern</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>bubble_ks_01_Class</code></td>
+<td>KS bubble plot — lipid class level</td>
+</tr>
+<tr class="even">
+<td><code>bubble_ks_sig_01_Class</code></td>
+<td>KS bubble plot — significant sets only</td>
+</tr>
+<tr class="odd">
+<td><code>bubble_fgsea_01_Class</code></td>
+<td>fgsea bubble plot — lipid class level</td>
+</tr>
+<tr class="even">
+<td><code>bubble_fgsea_sig_01_Class</code></td>
+<td>fgsea bubble plot — significant sets only</td>
+</tr>
+<tr class="odd">
+<td><code>dist_01_Class</code></td>
+<td>Distribution (boxplot) — lipid class level</td>
+</tr>
+</tbody>
+</table>
+<p>Levels: <code>01_Class</code> (lipid class), <code>02_LMAPS</code>
+(LIPID MAPS category), <code>03_Functional</code> (functional
+category).</p>
+</div>
+<div id="resultinput" class="section level3">
+<h3><code>result$input</code></h3>
+<p>The annotated input data and the grouping columns used:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Annotated data with LipidClass, LipidCategory_LMAPS, etc.</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">head</span>(result<span class="sc">$</span>input<span class="sc">$</span>data)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co"># Grouping columns tested</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>result<span class="sc">$</span>input<span class="sc">$</span>group_cols</span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="viewing-plots" class="section level2">
+<h2>Viewing plots</h2>
+<p>Individual plots can be displayed directly:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># KS bubble plot — all lipid classes</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>result<span class="sc">$</span>plots<span class="sc">$</span>lsea<span class="sc">$</span>bubble_ks_01_Class</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co"># fgsea bubble plot — significant sets only</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>result<span class="sc">$</span>plots<span class="sc">$</span>lsea<span class="sc">$</span>bubble_fgsea_sig_01_Class</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co"># Distribution plot — lipid class level</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>result<span class="sc">$</span>plots<span class="sc">$</span>lsea<span class="sc">$</span>dist_01_Class</span></code></pre></div>
+<p>To customize bubble labels:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># Regenerate plots showing only FDR and n</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>plots <span class="ot">&lt;-</span> <span class="fu">plot_lsea</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  result<span class="sc">$</span>lsea,</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="at">case_lbl     =</span> <span class="st">&quot;NASH&quot;</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  <span class="at">ref_lbl      =</span> <span class="st">&quot;Control&quot;</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="at">bubble_label =</span> <span class="fu">c</span>(<span class="st">&quot;FDR&quot;</span>, <span class="st">&quot;n&quot;</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>)</span></code></pre></div>
+<hr />
+</div>
+<div id="exporting-results" class="section level2">
+<h2>Exporting results</h2>
+<p><code>export_lsea()</code> saves all results to a timestamped folder.
+Supply the output directory explicitly via <code>dir</code> (here a
+temporary directory; for a real analysis use a folder of your
+choice):</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">export_lsea</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  result,</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="at">dir    =</span> <span class="fu">tempdir</span>(),</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="at">format =</span> <span class="fu">c</span>(<span class="st">&quot;csv&quot;</span>, <span class="st">&quot;excel&quot;</span>, <span class="st">&quot;pdf&quot;</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>)</span></code></pre></div>
+<p>This creates:</p>
+<pre><code>easyLSEA_NASH_vs_Control_2024-01-15_1430/
+  tables/
+    lsea_results_ks.csv
+    lsea_results_fgsea.csv
+    lsea_combined.csv
+    chain_results.csv
+  plots/
+    lsea/
+      01_Class/
+        bubble_ks_01_Class.pdf
+        bubble_ks_sig_01_Class.pdf
+        bubble_fgsea_01_Class.pdf
+        bubble_fgsea_sig_01_Class.pdf
+        dist_01_Class.pdf
+      02_LMAPS/  ...
+      03_Functional/  ...
+    chains/
+      tile/  ...
+      trend/  ...
+  results.xlsx</code></pre>
+<hr />
+</div>
+<div id="advanced-usage" class="section level2">
+<h2>Advanced usage</h2>
+<div id="running-engines-separately" class="section level3">
+<h3>Running engines separately</h3>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="co"># Step 1: annotate</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>annotated <span class="ot">&lt;-</span> <span class="fu">annotate_lipids</span>(my_lipid_data, <span class="at">lipid_col =</span> <span class="st">&quot;LipidName&quot;</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co"># Step 2: run enrichment</span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>lsea_res <span class="ot">&lt;-</span> <span class="fu">run_lsea</span>(</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>  <span class="at">data      =</span> annotated,</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="at">fc_col    =</span> <span class="st">&quot;logFC&quot;</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  <span class="at">engine    =</span> <span class="st">&quot;both&quot;</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  <span class="at">case_lbl  =</span> <span class="st">&quot;NASH&quot;</span>,</span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>  <span class="at">ref_lbl   =</span> <span class="st">&quot;Control&quot;</span></span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>)</span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a></span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co"># Step 3: generate plots manually</span></span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a>plots <span class="ot">&lt;-</span> <span class="fu">plot_lsea</span>(</span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a>  lsea_res,</span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a>  <span class="at">case_lbl     =</span> <span class="st">&quot;NASH&quot;</span>,</span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a>  <span class="at">ref_lbl      =</span> <span class="st">&quot;Control&quot;</span>,</span>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a>  <span class="at">fdr_thresh   =</span> <span class="fl">0.05</span>,</span>
+<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a>  <span class="at">bubble_label =</span> <span class="fu">c</span>(<span class="st">&quot;FDR&quot;</span>, <span class="st">&quot;DS&quot;</span>, <span class="st">&quot;NES&quot;</span>, <span class="st">&quot;n&quot;</span>)</span>
+<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a>)</span>
+<span id="cb14-21"><a href="#cb14-21" tabindex="-1"></a></span>
+<span id="cb14-22"><a href="#cb14-22" tabindex="-1"></a><span class="co"># Step 4: distribution plot for a specific level</span></span>
+<span id="cb14-23"><a href="#cb14-23" tabindex="-1"></a>p_dist <span class="ot">&lt;-</span> <span class="fu">plot_distribution</span>(</span>
+<span id="cb14-24"><a href="#cb14-24" tabindex="-1"></a>  <span class="at">data        =</span> annotated,</span>
+<span id="cb14-25"><a href="#cb14-25" tabindex="-1"></a>  <span class="at">lsea_result =</span> lsea_res,</span>
+<span id="cb14-26"><a href="#cb14-26" tabindex="-1"></a>  <span class="at">group_col   =</span> <span class="st">&quot;LipidClass&quot;</span>,</span>
+<span id="cb14-27"><a href="#cb14-27" tabindex="-1"></a>  <span class="at">case_lbl    =</span> <span class="st">&quot;NASH&quot;</span>,</span>
+<span id="cb14-28"><a href="#cb14-28" tabindex="-1"></a>  <span class="at">ref_lbl     =</span> <span class="st">&quot;Control&quot;</span></span>
+<span id="cb14-29"><a href="#cb14-29" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="changing-the-fgsea-rank-metric" class="section level3">
+<h3>Changing the fgsea rank metric</h3>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="co"># Default: pi-value = sign(logFC) * -log10(P.Value)</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="co"># Combines effect size and statistical evidence</span></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co"># Alternative: logFC only</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>result_fc <span class="ot">&lt;-</span> <span class="fu">easyLSEA</span>(</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>  <span class="at">data        =</span> my_lipid_data,</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>  <span class="at">engine      =</span> <span class="st">&quot;fgsea&quot;</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>  <span class="at">fgsea_rank  =</span> <span class="st">&quot;logFC&quot;</span></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a>)</span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a></span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a><span class="co"># Alternative: LIMMA t-statistic (requires a &#39;t&#39; column)</span></span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a>result_t <span class="ot">&lt;-</span> <span class="fu">easyLSEA</span>(</span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a>  <span class="at">data        =</span> my_lipid_data,</span>
+<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a>  <span class="at">engine      =</span> <span class="st">&quot;fgsea&quot;</span>,</span>
+<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a>  <span class="at">fgsea_rank  =</span> <span class="st">&quot;t_stat&quot;</span></span>
+<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="adjusting-significance-thresholds" class="section level3">
+<h3>Adjusting significance thresholds</h3>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">easyLSEA</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="at">data      =</span> my_lipid_data,</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="at">min_n     =</span> <span class="dv">5</span><span class="dt">L</span>,      <span class="co"># require at least 5 lipids per set</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">n_perm    =</span> <span class="dv">5000</span><span class="dt">L</span>,   <span class="co"># more permutations for DS_perm_pval</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  <span class="at">fgsea_nperm =</span> <span class="dv">20000</span><span class="dt">L</span> <span class="co"># more permutations for fgsea</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="filtering-by-annotation-confidence-rank" class="section level3">
+<h3>Filtering by annotation confidence rank</h3>
+<p>When lipid annotations include a confidence rank (A &gt; B &gt; C
+&gt; D &gt; E &gt; P), <code>min_rank</code> controls which lipids enter
+the chain analysis:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="co"># Default: include all except P and NA</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>result_all <span class="ot">&lt;-</span> <span class="fu">easyLSEA</span>(<span class="at">data =</span> my_lipid_data, <span class="at">min_rank =</span> <span class="st">&quot;E&quot;</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a><span class="co"># Strict: include only high-confidence annotations (A and B)</span></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>result_strict <span class="ot">&lt;-</span> <span class="fu">easyLSEA</span>(<span class="at">data =</span> my_lipid_data, <span class="at">min_rank =</span> <span class="st">&quot;B&quot;</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="co"># Or apply directly to parse_lipid_chains</span></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>chains_strict <span class="ot">&lt;-</span> <span class="fu">parse_lipid_chains</span>(annotated, <span class="at">min_rank =</span> <span class="st">&quot;B&quot;</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="fu">table</span>(chains_strict<span class="sc">$</span>summary<span class="sc">$</span>status)</span></code></pre></div>
+<p>Lipids excluded by <code>min_rank</code> appear in
+<code>result$chains$summary</code> with status
+<code>excluded_rank_below_X</code> (where X is the chosen threshold),
+making it easy to audit which lipids were filtered.</p>
+<hr />
+</div>
+</div>
+<div id="interpreting-results" class="section level2">
+<h2>Interpreting results</h2>
+<div id="ks-vs-fgsea-which-to-trust" class="section level3">
+<h3>KS vs fgsea — which to trust?</h3>
+<p>Both engines test the same null hypothesis (no systematic enrichment)
+but are sensitive to different signal patterns:</p>
+<ul>
+<li><strong>KS</strong> is powerful when many lipids in a class shift
+moderately in the same direction. A significant KS result with
+<code>DirectionalScore ≈ 0</code> suggests a variance or shape
+difference rather than a net directional shift — interpret with
+caution.</li>
+<li><strong>fgsea</strong> is powerful when a small number of lipids
+drive an extreme signal. A significant fgsea result without KS support
+suggests the enrichment is carried by a few lipids rather than the class
+as a whole.</li>
+</ul>
+<p><strong>Convergent results</strong> (significant by both) provide the
+strongest evidence for coordinated lipid class remodeling.</p>
+</div>
+<div id="the-directionalscore" class="section level3">
+<h3>The DirectionalScore</h3>
+<p>The <code>DirectionalScore</code> is a standardized mean difference
+(Cohen’s <em>d</em> analog):</p>
+<pre><code>DS = (mean_logFC_set - mean_logFC_background) / SD_pooled</code></pre>
+<p>It quantifies the <strong>direction and magnitude</strong> of the
+shift, independent of the KS p-value. A set can have a significant KS
+p-value (distributional difference) with a near-zero DirectionalScore
+(no net direction) — this pattern suggests heterogeneous within-set
+regulation.</p>
+</div>
+<div id="the-pi-value-rank-metric" class="section level3">
+<h3>The pi-value rank metric</h3>
+<p>By default, fgsea ranks lipids by:</p>
+<pre><code>pi-value = sign(logFC) × −log10(P.Value)</code></pre>
+<p>This combines the direction of change with statistical confidence,
+giving more weight to lipids that are both strongly and significantly
+regulated. It is preferred over logFC alone when p-values are
+available.</p>
+<hr />
+</div>
+</div>
+<div id="session-info" class="section level2">
+<h2>Session info</h2>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a><span class="co">#&gt; R version 4.5.1 (2025-06-13)</span></span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="co">#&gt; Platform: aarch64-apple-darwin20</span></span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a><span class="co">#&gt; Running under: macOS Tahoe 26.2</span></span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a><span class="co">#&gt; Matrix products: default</span></span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a><span class="co">#&gt; BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib </span></span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a><span class="co">#&gt; LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1</span></span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a><span class="co">#&gt; locale:</span></span>
+<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a><span class="co">#&gt; [1] C/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8</span></span>
+<span id="cb20-12"><a href="#cb20-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb20-13"><a href="#cb20-13" tabindex="-1"></a><span class="co">#&gt; time zone: America/New_York</span></span>
+<span id="cb20-14"><a href="#cb20-14" tabindex="-1"></a><span class="co">#&gt; tzcode source: internal</span></span>
+<span id="cb20-15"><a href="#cb20-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb20-16"><a href="#cb20-16" tabindex="-1"></a><span class="co">#&gt; attached base packages:</span></span>
+<span id="cb20-17"><a href="#cb20-17" tabindex="-1"></a><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
+<span id="cb20-18"><a href="#cb20-18" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb20-19"><a href="#cb20-19" tabindex="-1"></a><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
+<span id="cb20-20"><a href="#cb20-20" tabindex="-1"></a><span class="co">#&gt;  [1] digest_0.6.39     R6_2.6.1          fastmap_1.2.0     xfun_0.57        </span></span>
+<span id="cb20-21"><a href="#cb20-21" tabindex="-1"></a><span class="co">#&gt;  [5] cachem_1.1.0      knitr_1.51        htmltools_0.5.9   rmarkdown_2.31   </span></span>
+<span id="cb20-22"><a href="#cb20-22" tabindex="-1"></a><span class="co">#&gt;  [9] lifecycle_1.0.5   cli_3.6.6         sass_0.4.10       jquerylib_0.1.4  </span></span>
+<span id="cb20-23"><a href="#cb20-23" tabindex="-1"></a><span class="co">#&gt; [13] compiler_4.5.1    rstudioapi_0.18.0 tools_4.5.1       evaluate_1.0.5   </span></span>
+<span id="cb20-24"><a href="#cb20-24" tabindex="-1"></a><span class="co">#&gt; [17] bslib_0.11.0      yaml_2.3.12       otel_0.2.0        jsonlite_2.0.0   </span></span>
+<span id="cb20-25"><a href="#cb20-25" tabindex="-1"></a><span class="co">#&gt; [21] rlang_1.2.0</span></span></code></pre></div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
